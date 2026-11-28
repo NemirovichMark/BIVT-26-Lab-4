@@ -1,4 +1,4 @@
-﻿namespace Lab4
+namespace Lab4
 {
     public class White
     {
@@ -7,10 +7,10 @@
             double length = 0;
 
             // code here
-            double s = 0;
-            foreach (double x in vector)
-                s += x * x;
-            return Math.Sqrt(s);
+            for (int i = 0; i < vector.Length; i++)
+                length += (double)vector[i] * vector[i];
+
+            length = Math.Sqrt(length);
 
             // end
 
@@ -21,13 +21,9 @@
             int count = 0;
 
             // code here
-            int lt=Math.Min(P, Q);
-            int rt=Math.Max(P,Q);
-            foreach (int x in array)
-            {
-                if (x > lt && x < rt)
+            for (int i = 0; i < array.Length; i++)
+                if (P < array[i] && Q > array[i])
                     count++;
-            }
 
             // end
 
@@ -37,26 +33,22 @@
         {
 
             // code here
-            if (array.Length == 0)
-                return;
-            int maxIndex = 0;
-            for (int i = 1; i< array.Length; i++)
-            {
-                if (array[i] > array[maxIndex])
-                    maxIndex = i;
-            }
-            int minIndex = maxIndex+1;
-            if (minIndex >= array.Length)
-                return;
-            for (int i = maxIndex+2; i < array.Length; i++)
-            {
-                if (array[i]<array[minIndex])
-                    minIndex = i;
-            }
-            int temp = array[maxIndex];
-            array[maxIndex] = array[minIndex];
-            array[minIndex] = temp;
+            int x = 0;
 
+            for (int i = 1; i < array.Length; i++)
+                if (array[x] < array[i])
+                    x = i;
+
+            if (x == array.Length - 1)
+                return;
+
+            int n = x + 1;
+
+            for (int i = n + 1; i < array.Length; i++)
+                if (array[n] > array[i])
+                    n = i;
+
+            (array[x], array[n]) = (array[n], array[x]);
 
             // end
 
@@ -65,19 +57,13 @@
         {
 
             // code here
-            if (array.Length == 0)
-                return;
-            int maxIndex = 0;
+            int x = 0;
 
-            for(int i = 2;i< array.Length; i+=2)
-            {
-                if (array[i] > array[maxIndex])
-                {
-                    maxIndex = i;
-                }
-            }
+            for (int i = 2; i < array.Length; i += 2)
+                if (array[x] < array[i])
+                    x = i;
 
-            array[maxIndex] = maxIndex;
+            array[x] = x;
 
             // end
 
@@ -87,12 +73,14 @@
             int index = 0;
 
             // code here
-            for (int i=0; i<array.Length; i++)
-            {
+            index = -1;
+
+            for (int i = 0; i < array.Length; i++)
                 if (array[i] == P)
-                    return i;
-            }
-            return -1;
+                {
+                    index = i;
+                    break;
+                }
 
             // end
 
@@ -102,23 +90,14 @@
         {
 
             // code here
-            int c = 0;
+            int x = 0;
+
             for (int i = 1; i < array.Length; i++)
-            {
-                if (array[i] > array[c])
-                {
-                    c = i;
-                }
-            }
-            for (int i = 0; i+1 < array.Length; i+=2)
-            {
-                if (i + 1 < c)
-                {
-                    int temp = array[i];
-                    array[i] = array[i + 1];
-                    array[i + 1] = temp;
-                }
-            }
+                if (array[x] < array[i])
+                    x = i;
+
+            for (int i = 0; i + 1 < x; i += 2)
+                (array[i], array[i + 1]) = (array[i + 1], array[i]);
 
             // end
 
@@ -128,8 +107,22 @@
             int[] answer = null;
 
             // code here
-            return array.Where(x => x >= 0).ToArray();
-                        
+            int k = 0;
+
+            for (int i = 0; i < array.Length; i++)
+                if (array[i] >= 0)
+                    k++;
+
+            answer = new int[k];
+            int j = 0;
+
+            for (int i = 0; i < array.Length; i++)
+                if (array[i] >= 0)
+                {
+                    answer[j] = array[i];
+                    j++;
+                }
+
             // end
 
             return answer;
@@ -138,8 +131,10 @@
         {
 
             // code here
-            Array.Sort(array);
-            Array.Reverse(array);
+            for (int i = 0; i < array.Length - 1; i++)
+                for (int j = array.Length - 1; j > i; j--)
+                    if (array[j] > array[j - 1])
+                        (array[j], array[j - 1]) = (array[j - 1], array[j]);
 
             // end
 
@@ -148,7 +143,12 @@
         {
 
             // code here
-            Array.Reverse(array);
+            for (int i = 0; i < array.Length / 2; i++)
+            {
+                int j = array.Length - 1 - i;
+
+                (array[i], array[j]) = (array[j], array[i]);
+            }
 
             // end
 
@@ -158,40 +158,23 @@
             int[] C = null;
 
             // code here
-            if (A.Length == 0 && B.Length == 0)
-            {
-                C = new int[0];
-            }
-            else if (A.Length == 0)
-            {
-                C = new int[B.Length];
-                for (int i = 0; i < B.Length; i++)
-                    C[i] = B[i];
-            }
-            else if (B.Length == 0)
-            {
-                C = new int[A.Length];
-                for (int i = 0; i < A.Length; i++)
-                    C[i] = A[i];
-            }
-            else
-            {
-                C = new int[A.Length + B.Length];
-                int idxA = 0, idxB = 0;
+            C = new int[A.Length + B.Length];
 
-                for (int i = 0; i < C.Length; i++)
+            int k = 0;
+            int n = Math.Max(A.Length, B.Length);
+
+            for (int i = 0; i < n; i++)
+            {
+                if (i < A.Length)
                 {
+                    C[k] = A[i];
+                    k++;
+                }
 
-                    if (idxA < A.Length && (i % 2 == 0 || idxB >= B.Length))
-                    {
-                        C[i] = A[idxA];
-                        idxA++;
-                    }
-                    else
-                    {
-                        C[i] = B[idxB];
-                        idxB++;
-                    }
+                if (i < B.Length)
+                {
+                    C[k] = B[i];
+                    k++;
                 }
             }
 
@@ -205,17 +188,19 @@
 
             // code here
             if (a == b && n == 1)
-                array = new double[] { a };
-            else if (a != b && n > 1)
+            {
+                array = new double[1];
+                array[0] = a;
+            }
+            else if (a != b && n >= 2)
             {
                 array = new double[n];
-                double step = (b - a) / (n - 1);
-                for (int i = 0; i < n; i++)
-                    array[i] = a + i * step;
-            }
-            else
-                array = null;
 
+                double h = (b - a) / (n - 1);
+
+                for (int i = 0; i < n; i++)
+                    array[i] = a + i * h;
+            }
 
             // end
 
@@ -227,76 +212,27 @@
             double[] restored = null;
 
             // code here
-            
             if (raw.Length < 3)
-            {
-                restored = null;
-            }
-            else
-            {
-                bool allminusone = true;
-                for (int i = 0; i < raw.Length; i++)
-                {
-                    if (raw[i] != -1)
-                    {
-                        allminusone = false;
-                        break;
-                    }
-                }
-                
-                restored = new double[raw.Length];
-                int n = raw.Length;
-                
-                if (allminusone)
-                {
-                    for (int i = 0; i < n; i++)
-                    {
-                        restored[i] = raw[i];
-                    }
-                }
-                
-                else
-                {
-                    for (int i = 0; i < n; i++)
-                    {
-                        if (raw[i] == -1)
-                        {
-                            int leftIx;
-                            if (i == 0)
-                            {
-                                leftIx = n - 1;
-                            }
-                            else
-                            {
-                                leftIx = i - 1;
-                            }
-                            int rightIx;
-                            if (i == n - 1)
-                            {
-                                rightIx = 0;
-                            }
-                            else
-                            {
-                                rightIx = i + 1;
-                            }
-                            if (raw[leftIx] != -1 && raw[rightIx] != -1)
-                            {
-                                restored[i] = (raw[leftIx] + raw[rightIx]) / 2.0;
-                            }
-                            else
-                            {
-                                restored[i] = -1;
-                            }
-                        }
-                        else
-                        {
-                            restored[i] = raw[i];
-                        }
-                    }
+                return null;
 
-                }
-            }
+            restored = new double[raw.Length];
 
+            for (int i = 0; i < raw.Length; i++)
+            {
+                restored[i] = raw[i];
+
+                int l = i - 1;
+                int r = i + 1;
+
+                if (l < 0)
+                    l = raw.Length - 1;
+
+                if (r == raw.Length)
+                    r = 0;
+
+                if (raw[i] == -1 && raw[l] != -1 && raw[r] != -1)
+                    restored[i] = (raw[l] + raw[r]) / 2;
+            }
 
             // end
 
@@ -304,4 +240,3 @@
         }
     }
 }
-
