@@ -203,9 +203,43 @@ namespace Lab4
         {
             int count = 0;
 
-            // code here
+            if (array == null || array.Length == 0)
+            {
+                return 0;
+            }
 
-            // end
+            int incLen = 1;
+            int decLen = 1;
+            count = 1;
+
+            for (int i = 1; i < array.Length; i++)
+            {
+                if (array[i] > array[i - 1])
+                {
+                    incLen++;
+                    decLen = 1;
+                }
+                else if (array[i] < array[i - 1])
+                {
+                    decLen++;
+                    incLen = 1;
+                }
+                else
+                {
+                    incLen++;
+                    decLen++;
+                }
+
+                if (incLen > count)
+                {
+                    count = incLen;
+                }
+
+                if (decLen > count)
+                {
+                    count = decLen;
+                }
+            }
 
             return count;
         }
@@ -213,9 +247,18 @@ namespace Lab4
         {
             int[] answer = null;
 
-            // code here
+            if (array == null || array.Length == 0)
+            {
+                return null;
+            }
 
-            // end
+            answer = new int[array.Length * 2];
+
+            for (int i = 0; i < array.Length; i++)
+            {
+                answer[2 * i] = array[i];
+                answer[2 * i + 1] = array[i];
+            }
 
             return answer;
         }
@@ -223,9 +266,38 @@ namespace Lab4
         {
             double[] normalized = null;
 
-            // code here
+            if (array == null || array.Length == 0)
+            {
+                return null;
+            }
 
-            // end
+            int min = array[0];
+            int max = array[0];
+
+            for (int i = 1; i < array.Length; i++)
+            {
+                if (array[i] < min)
+                {
+                    min = array[i];
+                }
+
+                if (array[i] > max)
+                {
+                    max = array[i];
+                }
+            }
+
+            if (min == max)
+            {
+                return null;
+            }
+
+            normalized = new double[array.Length];
+
+            for (int i = 0; i < array.Length; i++)
+            {
+                normalized[i] = (double)(array[i] - min) / (max - min);
+            }
 
             return normalized;
         }
@@ -233,9 +305,46 @@ namespace Lab4
         {
             int index = 0;
 
-            // code here
+            if (array == null || array.Length == 0)
+            {
+                return 0;
+            }
 
-            // end
+            for (int i = 0; i < array.Length - 1; i++)
+            {
+                for (int j = 0; j < array.Length - 1 - i; j++)
+                {
+                    if (array[j] > array[j + 1])
+                    {
+                        int temp = array[j];
+                        array[j] = array[j + 1];
+                        array[j + 1] = temp;
+                    }
+                }
+            }
+
+            index = -1;
+            int left = 0;
+            int right = array.Length - 1;
+
+            while (left <= right)
+            {
+                int mid = left + (right - left) / 2;
+
+                if (array[mid] == P)
+                {
+                    index = mid;
+                    break;
+                }
+                else if (array[mid] < P)
+                {
+                    left = mid + 1;
+                }
+                else
+                {
+                    right = mid - 1;
+                }
+            }
 
             return index;
         }
@@ -243,9 +352,25 @@ namespace Lab4
         {
             int[] array = null;
 
-            // code here
+            if (b <= 0)
+            {
+                return null;
+            }
 
-            // end
+            if (a > c)
+            {
+                return new int[0];
+            }
+
+            int len = (c - a) / b + 1;
+            array = new int[len];
+
+            int current = a;
+            for (int i = 0; i < len; i++)
+            {
+                array[i] = current;
+                current += b;
+            }
 
             return array;
         }
@@ -254,9 +379,35 @@ namespace Lab4
         {
             int[] indexes = null;
 
-            // code here
+            if (magazine == null || magazine.Length == 0)
+            {
+                return null;
+            }
 
-            // end
+            if (magazine.Length < 3)
+            {
+                indexes = new int[magazine.Length];
+                for (int i = 0; i < magazine.Length; i++)
+                {
+                    indexes[i] = i;
+                }
+                return indexes;
+            }
+
+            int maxSum = magazine[0] + magazine[1] + magazine[2];
+            int bestStart = 0;
+
+            for (int i = 1; i <= magazine.Length - 3; i++)
+            {
+                int sum = magazine[i] + magazine[i + 1] + magazine[i + 2];
+                if (sum > maxSum)
+                {
+                    maxSum = sum;
+                    bestStart = i;
+                }
+            }
+
+            indexes = new int[] { bestStart, bestStart + 1, bestStart + 2 };
 
             return indexes;
         }
